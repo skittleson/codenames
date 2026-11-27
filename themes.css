@@ -1,0 +1,23 @@
+[data-theme="gta6"]{ --bg:#0d0b1a; --surface:#1a1330; --surface2:#241a42; --line:rgba(255,110,199,.14); --text:#f5eaff; --muted:#b9a3d1; --red:#ff6ec7; --blue:#7df9ff; --gold:#ffd93d; --accent:#ff6ec7; }
+[data-theme="gta6"] body{ background: radial-gradient(1200px 600px at 50% -10%, rgba(255,110,199,.15), transparent), var(--bg); }
+[data-theme="gta6"] .tile-blue{ background:linear-gradient(160deg,#7df9ff,#22b8cf); color:#063a42 }
+[data-theme="gta6"] .tile-red{ background:linear-gradient(160deg,#ff6ec7,#d6339a); color:#fff }
+[data-theme="gta6"] .btn-primary{ background:linear-gradient(160deg,#ff6ec7,#d6339a); box-shadow:0 4px 14px rgba(255,110,199,.4) }
+[data-theme="gta6"] .tile-blue-dimmed{ background:rgba(125,249,255,.16) }
+[data-theme="gta6"] .tile-red-dimmed{ background:rgba(255,110,199,.16) }
+[data-theme="cyberpunk"]{ --bg:#05080a; --surface:#0b1218; --surface2:#111c24; --line:rgba(0,255,157,.15); --text:#d8fff1; --muted:#7fb8a8; --red:#ff3355; --blue:#00ff9d; --gold:#fcee0a; --accent:#00ff9d; }
+[data-theme="cyberpunk"] body{ background: radial-gradient(1200px 600px at 50% -10%, rgba(0,255,157,.10), transparent), var(--bg) }
+[data-theme="cyberpunk"] .tile-blue{ background:linear-gradient(160deg,#00ff9d,#00b36b); color:#03221a }
+[data-theme="cyberpunk"] .tile-red{ background:linear-gradient(160deg,#ff3355,#c21436); color:#fff }
+[data-theme="cyberpunk"] .tile-neutral{ background:#3a4a52 }
+[data-theme="cyberpunk"] .btn-primary{ background:linear-gradient(160deg,#00ff9d,#00b36b); color:#03221a; box-shadow:0 4px 14px rgba(0,255,157,.35) }
+[data-theme="cyberpunk"] .tile-blue-dimmed{ background:rgba(0,255,157,.14) }
+[data-theme="cyberpunk"] .tile-red-dimmed{ background:rgba(255,51,85,.14) }
+[data-theme="cyberpunk"] .turn-blue{ background:rgba(0,255,157,.15); color:#00ff9d }
+[data-theme="starwars"]{ --bg:#07090d; --surface:#10141c; --surface2:#171d28; --line:rgba(255,212,86,.12); --text:#eef2f7; --muted:#93a0b4; --red:#e0313e; --blue:#4aa8ff; --gold:#ffd456; --accent:#ffd456; }
+[data-theme="starwars"] body{ background: radial-gradient(1200px 600px at 50% -10%, rgba(74,168,255,.10), transparent), var(--bg) }
+[data-theme="starwars"] .btn-primary{ background:linear-gradient(160deg,#ffd456,#d9a92c); color:#1a1408; box-shadow:0 4px 14px rgba(255,212,86,.3) }
+[data-theme="starwars"] .tile-blue-dimmed{ background:rgba(74,168,255,.16) }
+[data-theme="starwars"] .tile-red-dimmed{ background:rgba(224,49,62,.16) }
+.crest{width:36px;height:36px;vertical-align:-8px;margin-right:10px;color:var(--accent);display:inline-block}
+.crest svg{width:100%;height:100%}
