@@ -330,7 +330,10 @@ function renderHome() {
     });
     themeRow.appendChild(btn);
   }
-  card.appendChild(themeRow);
+  const themeSec = createEl('div', { className: 'home-section' });
+  themeSec.appendChild(createEl('h3', { textContent: 'Theme' }));
+  themeSec.appendChild(themeRow);
+  card.appendChild(themeSec);
 
   // Deck selector
   const deckRow = createEl('div', { className: 'deck-row' });
@@ -349,12 +352,16 @@ function renderHome() {
   }
   deckRow.appendChild(deckLabel);
   deckRow.appendChild(deckSelect);
-  card.appendChild(deckRow);
 
-  // New Game button
-  const btn = createEl('button', { textContent: 'New Game', className: 'btn btn-primary' });
-  btn.addEventListener('click', startNewGame);
-  card.appendChild(btn);
+  // Play section: deck row + New Game
+  const playSec = createEl('div', { className: 'home-section' });
+  playSec.appendChild(deckRow);
+  const ngBtn = createEl('button', { textContent: 'New Game', className: 'btn btn-primary' });
+  ngBtn.addEventListener('click', startNewGame);
+  const ngRow = createEl('div', { className: 'btn-row' });
+  ngRow.appendChild(ngBtn);
+  playSec.appendChild(ngRow);
+  card.appendChild(playSec);
 
   // Deck Builder
   const details = createEl('details', { className: 'deck-builder' });
@@ -394,18 +401,25 @@ function renderHome() {
   }
   builder.appendChild(listDiv);
   details.appendChild(builder);
-  card.appendChild(details);
+
+  // Deck Builder section
+  const dbSec = createEl('div', { className: 'home-section' });
+  dbSec.appendChild(details);
+  card.appendChild(dbSec);
 
   // Play online section (only if PeerJS loaded)
   if (window.Peer) {
-    const onlineSection = createEl('div', { className: 'online-section' });
+    card.appendChild(createEl('hr', { className: 'home-divider' }));
+    const onlineSection = createEl('div', { className: 'home-section online-section' });
     const onlineTitle = createEl('h3', { textContent: 'Play Online' });
     onlineSection.appendChild(onlineTitle);
 
     // Host Room
     const hostBtn = createEl('button', { textContent: 'Host Room', className: 'btn btn-primary' });
     hostBtn.addEventListener('click', roomHost);
-    onlineSection.appendChild(hostBtn);
+    const hostRow = createEl('div', { className: 'btn-row' });
+    hostRow.appendChild(hostBtn);
+    onlineSection.appendChild(hostRow);
 
     // Join by code
     const joinRow = createEl('div', { className: 'join-row' });
@@ -422,7 +436,9 @@ function renderHome() {
     // Quick Play
     const quickBtn = createEl('button', { textContent: 'Quick Play (random room)', className: 'btn btn-primary' });
     quickBtn.addEventListener('click', roomQuickJoin);
-    onlineSection.appendChild(quickBtn);
+    const quickRow = createEl('div', { className: 'btn-row' });
+    quickRow.appendChild(quickBtn);
+    onlineSection.appendChild(quickRow);
 
     card.appendChild(onlineSection);
   }

@@ -40,7 +40,7 @@ h1 {
   font-size: 2rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  margin: 0 0 16px;
+  margin: 0 0 6px;
 }
 
 h2 {
@@ -63,6 +63,10 @@ p {
 .muted {
   color: var(--muted);
   margin: 8px 0 18px;
+}
+
+.card > .muted {
+  margin: 0 0 8px;
 }
 
 .btn {
@@ -99,8 +103,8 @@ p {
 .board {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
-  margin: 20px 0;
+  gap: 12px;
+  margin: 22px 0;
 }
 
 .tile {
@@ -219,14 +223,15 @@ p {
 }
 
 .link-item {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr auto;
   gap: 8px;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
 
 .link-item label {
+  grid-column: 1 / -1;
   width: 100%;
   font-size: .75rem;
   text-transform: uppercase;
@@ -286,7 +291,7 @@ p {
   border-radius: var(--radius);
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
   align-items: center;
   padding: 16px;
   margin-top: 18px;
@@ -402,3 +407,42 @@ p {
     flex: 1;
   }
 }
+
+/* ─── Added: spacing/layout/hierarchy polish ─── */
+
+/* 1) Action-area alignment */
+.action-area { gap: 12px; }
+.action-area .num-select { min-width: 64px; height: 42px; }
+.action-area .clue-input { flex: 1 1 160px; height: 42px; }
+.action-area .btn { height: 42px; }
+
+/* 2) Link rows compact */
+.link-item .link-input { min-width: 0; }
+
+/* 3) Home section structure */
+.home-section { margin-top: 22px; }
+.home-section > h3 { margin: 0 0 12px; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+.home-divider { height: 1px; background: var(--line); border: 0; margin: 22px 0 0; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn-row .btn { flex: 1 1 auto; }
+
+/* 4) Deck row + join row inline */
+.deck-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.deck-row label { color: var(--muted); font-size: .9rem; }
+.deck-row .num-select { flex: 1; height: 40px; }
+.join-row { display: flex; gap: 8px; }
+.join-row .link-input { flex: 1; min-width: 0; }
+
+/* 5) Theme chips rhythm */
+.theme-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* 6) Board rhythm */
+.board { gap: 12px; margin: 22px 0; }
+
+/* 7) Key dump */
+.key-section { margin-top: 18px; }
+.key-section pre { line-height: 1.5; }
+
+/* 8) H1/subtitle spacing */
+h1 { margin: 0 0 6px; }
+.card > .muted { margin: 0 0 8px; }
