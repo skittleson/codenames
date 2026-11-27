@@ -446,3 +446,12 @@ p {
 /* 8) H1/subtitle spacing */
 h1 { margin: 0 0 6px; }
 .card > .muted { margin: 0 0 8px; }
+
+/* 9) Key chip grid */
+.key-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+.key-cell { border-radius: 10px; padding: 10px 6px; font-size: .78rem; font-weight: 600; text-align: center; text-transform: lowercase; border: 1px solid var(--line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.key-red { background: rgba(229,72,77,.22); color: #ff9a9e; border-color: rgba(229,72,77,.4); }
+.key-blue { background: rgba(59,130,246,.22); color: #9dc2ff; border-color: rgba(59,130,246,.4); }
+.key-neutral { background: var(--surface2); color: var(--muted); }
+.key-assassin { background: #0a0c10; color: #e5484d; border-color: rgba(229,72,77,.5); }
+.key-double { background: rgba(184,137,31,.25); color: #e8c266; border-color: rgba(184,137,31,.45); }

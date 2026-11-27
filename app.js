@@ -504,9 +504,17 @@ function showGameSetup(id, board, key, gameState, links) {
   const keySection = createEl('div', { className: 'key-section' });
   const keyTitle = createEl('h3', { textContent: 'Keys — open link, do not share' });
   keySection.appendChild(keyTitle);
-  const keyLines = key.split('').map((c, i) => `${i}: ${c}`).join('\n');
-  const keyText = createEl('pre', { textContent: keyLines });
-  keySection.appendChild(keyText);
+  const keyGrid = createEl('div', { className: 'key-grid' });
+  const LETTER = { R: 'red', B: 'blue', N: 'neutral', A: 'assassin', D: 'double' };
+  key.split('').forEach((c, i) => {
+    const cell = createEl('div', { className: 'key-cell key-' + (LETTER[c] || 'neutral') });
+    cell.textContent = board[i];
+    cell.title = i + ' — ' + c;
+    keyGrid.appendChild(cell);
+  });
+  keySection.appendChild(keyGrid);
+  const keyHint = createEl('p', { className: 'muted', textContent: 'Hover a word for its index.' });
+  keySection.appendChild(keyHint);
   card.appendChild(section);
   card.appendChild(keySection);
   container.appendChild(card);
