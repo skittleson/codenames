@@ -297,6 +297,7 @@ function fallbackCopy(text) {
 function renderHome() {
   const container = $('#app');
   container.innerHTML = '';
+  applyTheme(selTheme);
 
   // Append chip styles once
   if (!$('#cn-chip-styles')) {
@@ -350,6 +351,15 @@ function renderHome() {
     if (selDeck === d.id) opt.selected = true;
     deckSelect.appendChild(opt);
   }
+  deckSelect.addEventListener('change', () => {
+    const val = deckSelect.value;
+    if (THEMES[val]) {
+      selTheme = val;
+      applyTheme(val);
+    } else {
+      selDeck = val;
+    }
+  });
   deckRow.appendChild(deckLabel);
   deckRow.appendChild(deckSelect);
 
